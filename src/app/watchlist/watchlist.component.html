@@ -1,0 +1,43 @@
+<app-search (movieSelected)="watchlist.add($event)"></app-search>
+
+<hr />
+
+<div>
+  <button
+    (click)="watchlist.filter.set('all')"
+    [style.font-weight]="watchlist.filter() === 'all' ? 'bold' : 'normal'"
+  >
+    все
+  </button>
+  <button
+    (click)="watchlist.filter.set('active')"
+    [style.font-weight]="watchlist.filter() === 'active' ? 'bold' : 'normal'"
+  >
+    смотрю
+  </button>
+  <button
+    (click)="watchlist.filter.set('watched')"
+    [style.font-weight]="watchlist.filter() === 'watched' ? 'bold' : 'normal'"
+  >
+    смотрел
+  </button>
+</div>
+
+<div>
+  <h3>cписок</h3>
+
+  @for (movie of watchlist.filteredMovies(); track movie.id) {
+    <div style="display: flex">
+      <span [style.text-decoration]="movie.watched && 'line-through'">
+        {{ movie.title }} ({{ movie.year }})
+      </span>
+
+      <div>
+        <button (click)="watchlist.toggleWatched(movie.id)">
+          {{ movie.watched | status }}
+        </button>
+        <button (click)="watchlist.remove(movie.id)">неинтересно</button>
+      </div>
+    </div>
+  }
+</div>

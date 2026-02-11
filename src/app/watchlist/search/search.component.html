@@ -1,0 +1,35 @@
+<div>
+  <input
+    #searchInput
+    placeholder="поиск фильма..."
+    appDebounce
+    (appDebounce)="search($event)"
+  />
+  <button (click)="clear(searchInput)">почистить</button>
+</div>
+
+@if (searchResults().length > 0) {
+  <div>
+    <h3>результаты</h3>
+
+    @for (movie of searchResults(); track movie.id) {
+      <div style="display: flex">
+        <span>{{ movie.title }} ({{ movie.year }})</span>
+        <button
+          (click)="watchlist.add(movie)"
+          [disabled]="watchlist.isInWatchlist(movie.id)"
+        >
+          {{ watchlist.isInWatchlist(movie.id) ? 'добавлен' : 'добавить' }}
+        </button>
+      </div>
+    }
+  </div>
+}
+
+@if (isLoading) {
+  <div>Загрузка...</div>
+}
+
+@if (isPerformed && !isLoading && searchResults().length === 0) {
+  <div>Ничего не найдено</div>
+}
